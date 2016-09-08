@@ -1,9 +1,18 @@
-# The Workflow
-* 2 Input folders: Auto and Manual. Auto is for automatic encoding, the other is for manually provided video files. Manually created jobs are prioritized, but won't
-  disrupt the current job.
-* Each node picks a video file from the input folder, selects a template of options, and begins to transcode.
-* The output file is being written either directly to your library or another location for manual quality verification or whatever you do with it. 
-* Delete the source (if enabled and source is unneeded)
-* Get the next video.
+# clusterbrake
 
-I'll provide some sort of flowchart sometime in the future. This project is not usable yet...
+Ok, so this is the wiki for clusterbrake, an automatic encoder which uses handbrake as backend.
+
+## Found a bug?
+Please open a new issue with the following information:
+* Logs
+* the configuration files
+* What did you do?
+* What did you expect?
+* What was the result?
+
+## Project contribution
+### Other transcoder than Handbrake
+It is possible to use another backend encoder than handbrake, e.g. ffmpeg. Let me know if you need such a plugin and I'll provide the instructions.
+
+### Other workflow
+The whole default workflow can be replaced. Write a class that extends Guice's AbstractModule for configuring the dependencies. Make sure that class is public and has a public no-arg constructor. Have a look at the default workflow as starting point.
